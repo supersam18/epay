@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Property Online Billing - Province of Davao del Norte</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7f8;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background-color: #243746;
+      color: #fff;
+      padding: 10px 20px;
+    }
+
+    header img {
+      height: 60px;
+    }
+
+    header .title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    header .title h1 {
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    header .time {
+      text-align: right;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #007f8c;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: block;
+      font-size: 15px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #005f66;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      background-color: #fff;
+      padding: 30px;
+    }
+
+    .main h2 {
+      font-size: 18px;
+      margin-top: 0;
+      color: #333;
+    }
+
+    .main p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .steps {
+      background-color: #d9f2f1;
+      padding: 20px 30px;
+      border-radius: 5px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .steps h3 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+
+    .steps ol {
+      padding-left: 20px;
+    }
+
+    .steps li {
+      margin-bottom: 10px;
+    }
+
+    .contact-info {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .contact-info a {
+      color: #006a68;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #007f8c;
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #00a78e;
+      color: white;
+      border: none;
+      padding: 12px 50px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #008a73;
+    }
+
+    footer {
+      text-align: right;
+      font-size: 13px;
+      color: #666;
+      padding: 10px 20px;
+      background-color: #f1f1f1;
+    }
+
+    .time {
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.4;
+  
+}
+
+    #ph-date {
+      color: #ffffff;
+    }
+
+    #ph-clock {
+      color: #00ffae;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      header .title {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      header .time {
+        width: 100%;
+        text-align: left;
+      }
+
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 0;
+      }
+
+      .sidebar h2 {
+        display: none;
+      }
+
+      .sidebar a {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .steps {
+        padding: 15px 20px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 12px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header img {
+        height: 50px;
+      }
+
+      header .title h1 {
+        font-size: 16px;
+      }
+
+      .main h2 {
+        font-size: 16px;
+      }
+
+      .main p,
+      .steps,
+      .contact-info {
+        font-size: 13px;
+      }
+
+      .steps h3 {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="title">
+      <img src="./img/ddn_logo.png" alt="Logo">
+      <h1>
+        REPUBLIC OF THE PHILIPPINES<br>
+        <strong>PROVINCE OF DAVAO DEL NORTE</strong>
+      </h1>
+    </div>
+    <!-- <div class="time">
+      <strong>Philippine Standard Time</strong><br>
+      Monday, May 22, 2023<br>
+      <span style="color: #00ffae;">09:41:08 AM</span>
+    </div> -->
+
+    <div class="time">
+      <strong>Philippine Standard Time</strong><br>
+      <span id="ph-date"></span><br>
+      <span id="ph-clock" style="color:#00ffae; font-weight:bold;"></span>
+    </div>
+
+
+  </header>
+
+  <div class="container">
+    <div class="sidebar">
+      <h2>SELECT YOUR<br>ONLINE TRANSACTION</h2>
+      <a href="#" class="active">Real Property</a>
+      <a href="#">Payment Order</a>
+    </div>
+
+    <div class="main">
+      <h2>REAL PROPERTY ONLINE BILLING</h2>
+      <p>
+        The Real Property Tax (RPT) Online Billing allows property owners with existing ledgers in the Provincial
+        Treasurer’s Office (PTO)
+        to get an online assessment of their RPT and make payment through payment service providers such as GCash, Maya,
+        and LandBank LinkBiz.
+        <em>Proof of payment is through the issuance of an Electronic Official Receipt (EOR).</em>
+      </p>
+
+      <div class="steps">
+        <h3>STEPS</h3>
+        <ol>
+          <li>Enter an active, valid and accessible email address.</li>
+          <li>Open your email and copy the 6-digit validation key and type in the OTP Code entry. If you did not receive
+            the key, click resend OTP, then repeat Step 2. Click Next.</li>
+          <li>
+            Enter a valid Tax Declaration or TD Number as indicated in your most recent AF 56 Official Receipt or as
+            stated in your Tax Declaration. Click next.
+            If the warning “Invalid TD” shows in your screen, review format and Tax Declaration Number. If you are sure
+            that you have entered your correct TD Number,
+            please contact the following:
+            <div class="contact-info">
+              Telephone No.: (084) 655-9415 &nbsp; Local: 1420<br>
+              Mobile No.: 0998-843-2458<br>
+              Email: <a href="mailto:ptodavnor@yahoo.com">ptodavnor@yahoo.com</a><br>
+              FB Messenger: <a href="https://www.facebook.com/ptodavnor" target="_blank">www.facebook.com/ptodavnor</a>
+            </div>
+          </li>
+          <li>If TD Number entered is valid, information showing status of RPT and year to pay will display. The year to
+            pay may be edited, otherwise click next.</li>
+          <li>Billing information will be displayed on your screen. By clicking Pay, you will have the option to pay for
+            the year to bill and quarter to bill, otherwise your billing period will automatically be for the whole year
+            or four quarters. Click Confirm Payment.</li>
+          <li>Confirm your transaction by entering the full name of payee and address. Click Next.</li>
+        </ol>
+        <div class="note">
+          NOTE: Read the steps before you proceed.
+        </div>
+      </div>
+
+      <button class="btn">Proceed</button>
+    </div>
+  </div>
+
+  <footer>
+    DavNor 2023
+  </footer>
+
+  <script>
+    function updatePhilippineTime() {
+      const now = new Date();
+
+      // Get Manila time using toLocaleString
+      const optionsDate = {
+        timeZone: "Asia/Manila",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      };
+
+      const optionsTime = {
+        timeZone: "Asia/Manila",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      };
+
+      const phDate = now.toLocaleDateString("en-PH", optionsDate);
+      const phTime = now.toLocaleTimeString("en-PH", optionsTime);
+
+      // Update HTML
+      document.getElementById("ph-date").textContent = phDate;
+      document.getElementById("ph-clock").textContent = phTime;
+    }
+
+    // Run immediately and update every second
+    updatePhilippineTime();
+    setInterval(updatePhilippineTime, 1000);
+  </script>
+
+
+</body>
+
+</html>
